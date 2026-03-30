@@ -1,0 +1,141 @@
+---
+import Layout from "../layouts/layout.astro";
+import PageHero from "../components/pagehero.astro";
+import { news } from "../data/news";
+---
+
+<Layout title="お知らせ | 坊っちゃんLab.">
+
+  <PageHero kicker="NEWS" title="お知らせ" description="坊っちゃんLab.の最新情報をお届けします。" />
+
+  <section class="news-section">
+    <div class="wrap">
+      <div class="news-scroll">
+      <ul class="news-list">
+        {news.map((item) => (
+          <li>
+            <a href={`/news/${item.slug}`} class="news-item" target="_blank" rel="noopener noreferrer">
+              <span class="news-date">{item.date}</span>
+              <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
+              <span class="news-title">{item.title}</span>
+              <span class="news-arrow">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 760px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .news-section {
+    padding: 3rem 0 5rem;
+  }
+
+  .news-scroll {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--wine) var(--border);
+  }
+
+  .news-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .news-scroll::-webkit-scrollbar-track {
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .news-scroll::-webkit-scrollbar-thumb {
+    background: var(--wine);
+    border-radius: 2px;
+  }
+
+  .news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 6.5rem 3.5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--wine);
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--text);
+    transition: box-shadow 0.12s, border-left-color 0.12s;
+  }
+
+  .news-item:hover {
+    box-shadow: 0 2px 12px rgba(139, 38, 53, 0.1);
+    border-left-color: var(--wine);
+  }
+
+  .news-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  .news-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-new      { background: var(--wine);      color: #fff; }
+  .badge-activity { background: var(--wine-pale);  color: var(--wine); }
+  .badge-recruit  { background: #EAF0FB;           color: #2A5BAD; }
+  .badge-info     { background: var(--wine-pale);  color: var(--wine); }
+
+  .news-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .news-arrow {
+    font-size: 0.75rem;
+    color: var(--wine);
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+
+  .news-item:hover .news-arrow {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .news-item {
+      grid-template-columns: 5rem 3rem 1fr;
+      gap: 0.5rem;
+      padding: 1rem 0.75rem;
+    }
+
+    .news-arrow { display: none; }
+  }
+</style>

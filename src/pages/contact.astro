@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/layout.astro";
+import PageHero from "../components/pagehero.astro";
+---
+
+<Layout title="お問い合わせ | 坊っちゃんLab.">
+
+  <PageHero kicker="CONTACT" title="お問い合わせ" description="ご質問やご依頼がございましたら、お気軽にお問い合わせください。" />
+
+  <section class="contact-section">
+    <div class="wrap">
+      <iframe
+        src="https://forms.gle/4VWkyfFTc19uNLLZ8?embedded=true"
+        width="120%"
+        height="800"
+        title="お問い合わせフォーム"
+      >読み込んでいます…</iframe>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 760px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .contact-section {
+    padding: 3.25rem 0 4rem;
+  }
+
+  iframe {
+    display: block;
+    border: none;
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+const { pathname } = Astro.url;
+---
+
+<header>
+  <a href="/" class="logo"><img src="/icon.png" alt="坊っちゃんLab." /></a>
+  <nav id="main-nav">
+    <a href="/"         class={pathname === "/"          ? "active" : ""}>HOME</a>
+    <a href="/about"    class={pathname === "/about"     ? "active" : ""}>About us</a>
+    <a href="/activity" class={pathname === "/activity"  ? "active" : ""}>活動内容</a>
+    <a href="/news"     class={pathname === "/news"      ? "active" : ""}>お知らせ</a>
+    <a href="/finance"  class={pathname === "/finance"   ? "active" : ""}>協賛・寄付</a>
+    <a href="/contact"  class={pathname === "/contact"   ? "active" : ""}>お問い合わせ</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<script>
+  const btn = document.getElementById("hamburger")!;
+  const nav = document.getElementById("main-nav")!;
+  btn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    btn.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  // リンククリックで閉じる
+  nav.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      btn.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    })
+  );
+</script>
+
+<style>
+  header {
+    background: var(--white);
+    height: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo img {
+    height: 6rem;
+    width: auto;
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.375rem 0.875rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  nav a:hover {
+    color: var(--wine);
+    background: var(--wine-pale);
+  }
+
+  nav a.active {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  /* ハンバーガーボタン */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2rem;
+    height: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+    transform-origin: center;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 768px) {
+    header {
+      height: 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .logo img {
+      height: 4rem;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 4rem;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    nav a {
+      padding: 1rem 1.5rem;
+      border-radius: 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.938rem;
+    }
+  }
+</style>

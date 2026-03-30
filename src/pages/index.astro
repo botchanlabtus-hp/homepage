@@ -1,11 +1,360 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/layout.astro";
+import { news } from "../data/news";
+const recentNews = news.slice(0, 3);
 ---
-
-<Layout>
-	<Welcome />
+ 
+<Layout title="HOME | 坊っちゃんLab.">
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-welcome">坊っちゃんLab.へようこそ！</div>
+      <div class="hero-title">
+        私たちは合成生物学の世界大会<br />
+        <span class="igem">iGEM</span> へ出場します！
+      </div>
+      <div class="hero-sub">
+        iGEM — International Genetically Engineered Machine Competition
+      </div>
+      <a href="/activity" class="hero-btn">活動内容を見る →</a>
+    </div>
+  </section>
+ 
+  <!-- STATS -->
+  <div class="intro">
+    <div class="intro-item">
+      <div class="intro-num">2026</div>
+      <div class="intro-label">iGEM出場決定！</div>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-item">
+      <div class="intro-num">17</div>
+      <div class="intro-label">チームメンバー</div>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-item">
+      <div class="intro-num">TUS</div>
+      <div class="intro-label">東京理科大学</div>
+    </div>
+  </div>
+ 
+  <!-- PAGE LINKS -->
+  <div class="pages">
+    <div class="wrap">
+      <div class="pages-title">Pages</div>
+      <div class="pages-grid">
+        <a href="/about" class="page-card">
+          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/>
+          </svg>
+          <div class="page-card-title">About us</div>
+          <p class="page-card-desc">坊っちゃんLab.の概要・理念・沿革についてご紹介します。</p>
+          <div class="page-card-link">詳しく見る →</div>
+        </a>
+        <a href="/activity" class="page-card">
+          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3v7.5L5.5 17A2 2 0 0 0 7.35 20h9.3a2 2 0 0 0 1.85-3L15 10.5V3"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <div class="page-card-title">活動内容</div>
+          <p class="page-card-desc">研究・実験など、坊っちゃんLab.の活動をくわしく紹介します。</p>
+          <div class="page-card-link">詳しく見る →</div>
+        </a>
+        <a href="/finance" class="page-card">
+          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="12" cy="15" r="2"/>
+          </svg>
+          <div class="page-card-title">協賛・寄付</div>
+          <p class="page-card-desc">iGEM出場に向けた協賛・寄付のご案内。過去のクラウドファンディングも掲載しています。</p>
+          <div class="page-card-link">詳しく見る →</div>
+        </a>
+        <a href="/contact" class="page-card">
+          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><polyline points="2,5 12,13 22,5"/>
+          </svg>
+          <div class="page-card-title">お問い合わせ</div>
+          <p class="page-card-desc">ご質問・参加希望・取材依頼はお気軽にどうぞ。</p>
+          <div class="page-card-link">フォームへ →</div>
+        </a>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- NEWS -->
+  <div class="news-section">
+    <div class="wrap">
+      <div class="news-head">
+        <div class="news-h2">お知らせ</div>
+        <a href="/news" class="news-more">すべて見る →</a>
+      </div>
+      <div class="news-list">
+        {recentNews.map((item) => (
+          <a href={`/news/${item.slug}`} class="news-item" target="_blank" rel="noopener noreferrer">
+            <span class="news-date">{item.date}</span>
+            <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
+            <span>{item.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+ 
 </Layout>
+ 
+<style>
+  /* 中央寄せコンテナ */
+  .wrap {
+    max-width: 960px;
+    width: 90%;
+    margin: 0 auto;
+  }
+ 
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 30rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+ 
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.25) 100%),
+      url('../assets/hero.jpg') center center / cover no-repeat;
+  }
+ 
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2.25rem 3rem;
+    background: rgba(10, 4, 6, 0.42);
+    backdrop-filter: blur(2px);
+    border-radius: 4px;
+    max-width: 42rem;
+    width: 90%;
+  }
+ 
+  .hero-welcome {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+ 
+  .hero-welcome::before,
+  .hero-welcome::after {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background: #fff;
+  }
+ 
+  .hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+    margin-bottom: 0.625rem;
+  }
+ 
+  .hero-title .igem { color: #ff7186; }
+ 
+  .hero-sub {
+    font-size: 0.813rem;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.75rem;
+  }
+ 
+  .hero-btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--wine);
+    font-size: 0.813rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.688rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+ 
+  /* STATS */
+  .intro {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  }
+ 
+  .intro-divider { background: var(--border); }
+ 
+  .intro-item {
+    padding: 0.5rem 2rem;
+    text-align: center;
+  }
+ 
+  .intro-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--wine);
+    line-height: 1;
+    margin-bottom: 0.375rem;
+  }
+ 
+  .intro-label {
+    font-size: 1rem;
+    color: #6e6e6e;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+ 
+  /* PAGE LINKS */
+  .pages {
+    padding: 3.25rem 0;
+  }
+ 
+  .pages-title {
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--wine);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+ 
+  .pages-title::after {
+    content: '';
+    flex: 0 0 1.75rem;
+    height: 1.5px;
+    background: var(--wine);
+  }
+ 
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+ 
+  .page-card {
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-top: 3px solid var(--wine);
+    padding: 1.5rem 1.25rem;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: box-shadow 0.15s;
+  }
+ 
+  .page-card:hover {
+    box-shadow: 0 4px 16px rgba(139, 38, 53, 0.1);
+  }
+ 
+  .page-card-icon { width: 2rem; height: 2rem; color: var(--wine); flex-shrink: 0; }
+  .page-card-title { font-size: 0.938rem; font-weight: 700; color: var(--text); }
+  .page-card-desc  { font-size: 0.8rem; color: var(--muted); line-height: 1.8; font-weight: 400; flex: 1; }
+  .page-card-link  { font-size: 0.688rem; color: var(--wine); font-weight: 500; letter-spacing: 0.06em; }
+ 
+  /* NEWS */
+  .news-section {
+    background: var(--white);
+    padding: 3.25rem 0;
+    border-top: 1px solid var(--border);
+  }
+ 
+  .news-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+ 
+  .news-h2   { font-size: 1.125rem; font-weight: 700; }
+  .news-more { margin-left: auto; font-size: 0.75rem; color: var(--wine); text-decoration: none; }
+ 
+  .news-list { display: flex; flex-direction: column; }
+ 
+  .news-item {
+    display: grid;
+    grid-template-columns: 6.5rem 3.25rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.813rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.12s;
+  }
+
+  .news-item:hover { color: var(--wine); }
+ 
+  .news-date  { color: var(--muted); font-weight: 300; font-size: 0.75rem; }
+ 
+  .news-badge {
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 2px;
+  }
+ 
+  .badge-new  { background: var(--wine);      color: #fff; }
+  .badge-info { background: var(--wine-pale); color: var(--wine); }
+
+  @media (max-width: 768px) {
+    .hero { min-height: 22rem; }
+
+    .hero-content {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .hero-title { font-size: 1.5rem; }
+
+    .intro {
+      grid-template-columns: 1fr 1px 1fr;
+      padding: 1.75rem 0;
+    }
+
+    .intro-item { padding: 0.5rem 1rem; }
+    .intro-num  { font-size: 1.75rem; }
+    .intro-label { font-size: 0.813rem; }
+
+    /* 3つ目のSTATSを非表示 */
+    .intro-item:last-child,
+    .intro-divider:last-of-type { display: none; }
+
+    .pages-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .news-item {
+      grid-template-columns: 5.5rem 3rem 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

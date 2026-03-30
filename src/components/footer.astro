@@ -1,0 +1,180 @@
+---
+const X_URL         = "https://x.com/BotchanLab";
+const INSTAGRAM_URL = "https://www.instagram.com/botchanlab/";
+---
+ 
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">坊っちゃんLab.</div>
+      <p class="ft-about">
+        東京理科大学 iGEM チーム。<br />
+        合成生物学の世界大会に挑む学生団体です。<br />
+        メールアドレス:<br />
+        botchanlab.tus(at)gmail.com<br />
+        ((at)を@に置き換えてご送信ください。)
+
+      </p>
+    </div>
+ 
+    <div>
+      <div class="ft-heading">Pages</div>
+      <div class="ft-links">
+        <a href="/about">About us</a>
+        <a href="/activity">活動内容</a>
+        <a href="/finance">協賛・寄付</a>
+        <a href="/news">お知らせ</a>
+        <a href="/contact">お問い合わせ</a>
+      </div>
+    </div>
+ 
+    <div>
+      <div class="ft-heading">SNS</div>
+      <div class="sns-area">
+        <a href={X_URL} class="sns-btn sns-x" target="_blank" rel="noopener noreferrer">
+          <svg class="sns-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+          </svg>
+          <span>X (Twitter)</span>
+        </a>
+        <a href={INSTAGRAM_URL} class="sns-btn sns-ig" target="_blank" rel="noopener noreferrer">
+          <svg class="sns-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162S8.597 18.163 12 18.163s6.162-2.759 6.162-6.162S15.403 5.838 12 5.838zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="ft-bottom">
+    <div class="ft-bar"></div>
+    <span class="ft-copy">© 2026 坊っちゃんLab. — Tokyo University of Science</span>
+  </div>
+</footer>
+ 
+<style>
+  footer {
+    background: #1a0a0e;
+    padding: 2.5rem 2.5rem 1.5rem;
+  }
+ 
+  .ft-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    max-width: 1450px;
+    width: 90%;
+    margin: 0 auto;
+  }
+ 
+  .ft-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+ 
+  .ft-about {
+    font-size: 0.9rem;
+    color: rgb(175, 175, 175);
+    line-height: 1.85;
+    font-weight: 400;
+  }
+ 
+  .ft-heading {
+    font-size: 1.0rem;
+    font-weight: 700;
+    color: var(--wine-mid);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.875rem;
+  }
+ 
+  .ft-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.563rem;
+  }
+ 
+  .ft-links a {
+    font-size: 0.85rem;
+    color: rgb(175, 175, 175);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+ 
+  .ft-links a:hover {
+    color: rgba(255, 255, 255, 0.75);
+  }
+ 
+  .sns-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+ 
+  .sns-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.563rem 0.875rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+ 
+  .sns-btn:hover { opacity: 0.8; }
+ 
+  .sns-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .sns-x  { background: #000; color: #fff; }
+
+  .sns-ig {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+  }
+ 
+  .ft-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1500px;
+    width: 90%;
+    margin: 0 auto;
+  }
+ 
+  .ft-copy {
+    font-size: 0.688rem;
+    color: rgba(255, 255, 255, 0.521);
+  }
+ 
+  .ft-bar {
+    width: 2rem;
+    height: 2px;
+    background: var(--wine);
+  }
+
+  @media (max-width: 768px) {
+    footer {
+      padding: 2rem 1.25rem 1.25rem;
+    }
+
+    .ft-top {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

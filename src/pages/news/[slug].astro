@@ -1,0 +1,195 @@
+---
+import Layout from "../../layouts/layout.astro";
+import { news } from "../../data/news";
+
+export function getStaticPaths() {
+  return news.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+
+// 各行の先頭スペースを除去し、段落・リスト・強調をHTMLに変換
+const lines = item.body.split("\n").map((l) => l.trimStart());
+const dedented = lines.join("\n");
+
+const bodyHtml = dedented
+  .trim()
+  .split(/\n[ \t]*\n/)
+  .map((block) => {
+    const trimmed = block.trim();
+    // 箇条書きブロック（- で始まる行が1つ以上）
+    if (/^- /.test(trimmed)) {
+      const items = trimmed
+        .split("\n")
+        .filter((l) => l.startsWith("- "))
+        .map((l) => `<li>${l.slice(2).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</li>`)
+        .join("");
+      return `<ul>${items}</ul>`;
+    }
+    // 通常段落
+    const inner = trimmed
+      .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br>");
+    return `<p>${inner}</p>`;
+  })
+  .join("\n");
+---
+
+<Layout title={`${item.title} | 坊っちゃんLab.`}>
+
+  <article class="article-wrap">
+    <div class="wrap">
+
+      <div class="article-meta">
+        <span class="article-date">{item.date}</span>
+        <span class={`article-badge badge-${item.badge}`}>{item.badgeLabel}</span>
+      </div>
+
+      <h1 class="article-title">{item.title}</h1>
+
+      <div class="article-body" set:html={bodyHtml} />
+
+      {item.images && item.images.length > 0 && (
+        <div class={`article-images count-${item.images.length}`}>
+          {item.images.map((src, i) => (
+            <img src={src} alt={`${item.title} 画像${i + 1}`} />
+          ))}
+        </div>
+      )}
+
+      <div class="article-back">
+        <a href="/news">← お知らせ一覧へ</a>
+      </div>
+
+    </div>
+  </article>
+
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 680px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .article-wrap {
+    padding: 3.5rem 0 5rem;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .article-date {
+    font-size: 0.813rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .article-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 3px 0.625rem;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-new      { background: var(--wine);      color: #fff; }
+  .badge-activity { background: var(--wine-pale);  color: var(--wine); }
+  .badge-recruit  { background: #EAF0FB;           color: #2A5BAD; }
+  .badge-info     { background: var(--wine-pale);  color: var(--wine); }
+
+  .article-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-body :global(p) {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 2;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+  }
+
+  .article-body :global(strong) {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .article-body :global(a) {
+    color: var(--wine);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body :global(a:hover) {
+    opacity: 0.75;
+  }
+
+  .article-body :global(ul) {
+    margin: 0 0 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .article-body :global(li) {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.8;
+    list-style: disc;
+  }
+
+  /* 画像グリッド */
+  .article-images {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  .article-images.count-2 { grid-template-columns: 1fr 1fr; }
+  .article-images.count-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .article-images.count-4 { grid-template-columns: 1fr 1fr; }
+
+  .article-images img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  .article-back {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-back a {
+    font-size: 0.813rem;
+    color: var(--wine);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .article-back a:hover {
+    text-decoration: underline;
+  }
+</style>
