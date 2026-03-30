@@ -9,12 +9,17 @@ import PageHero from "../components/pagehero.astro";
 
   <section class="contact-section">
     <div class="wrap">
-      <iframe
-        src="https://forms.gle/4VWkyfFTc19uNLLZ8?embedded=true"
-        width="120%"
-        height="800"
-        title="お問い合わせフォーム"
-      >読み込んでいます…</iframe>
+      <div class="iframe-wrapper">
+        <iframe
+          src="https://forms.gle/4VWkyfFTc19uNLLZ8?embedded=true"
+          title="お問い合わせフォーム"
+        >読み込んでいます…</iframe>
+      </div>
+      <div class="mobile-link">
+        <a href="https://forms.gle/4VWkyfFTc19uNLLZ8" target="_blank" rel="noopener noreferrer" class="btn">
+          お問い合わせフォームを開く
+        </a>
+      </div>
     </div>
   </section>
 
@@ -31,8 +36,44 @@ import PageHero from "../components/pagehero.astro";
     padding: 3.25rem 0 4rem;
   }
 
+  .iframe-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
   iframe {
     display: block;
     border: none;
+    width: 100%;
+    min-height: 800px;
+  }
+
+  .mobile-link {
+    display: none;
+    text-align: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+
+  .btn:hover {
+    background-color: #555;
+  }
+
+  @media (max-width: 600px) {
+    .iframe-wrapper {
+      display: none;
+    }
+
+    .mobile-link {
+      display: block;
+    }
   }
 </style>
