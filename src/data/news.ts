@@ -32,7 +32,7 @@ export const news: NewsItem[] = [
     - Human Practice
     詳細につきましては[活動内容](/activity)をご覧ください。
 
-    興味のある方は、[お問い合わせ](/contact)のフォームよりご連絡ください。`,
+    興味のある方は、Instagramまたは[お問い合わせ](/contact)のフォームよりご連絡ください。`,
   },
 
   {
