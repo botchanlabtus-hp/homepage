@@ -12,6 +12,16 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
 
+    {
+    slug: "sinkan1-2026",
+    date: "2026.04.02",
+    badge: "recruit",
+    badgeLabel: "募集",
+    title: "2026年度 葛飾で新歓を行いました",
+    body: `E601で新歓を行いました！。,
+    images: ["/news/sinkan202601.jpg"],
+  },
+
   {
     slug: "recruit-2026",
     date: "2026.03.30",
