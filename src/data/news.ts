@@ -18,7 +18,7 @@ export const news: NewsItem[] = [
     badge: "recruit",
     badgeLabel: "募集",
     title: "2026年度 葛飾で新歓を行いました",
-    body: `E601で新歓を行いました！。,
+    body: `E601で新歓を行いました!。`,
     images: ["/news/sinkan202601.jpg"],
   },
 
