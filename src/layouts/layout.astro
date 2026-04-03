@@ -12,6 +12,9 @@ const {
   title = "坊っちゃんLab.",
   description = "東京理科大学 iGEM チーム。合成生物学の世界大会に挑む学生団体です。",
 } = Astro.props;
+
+const siteName = "坊っちゃんLab.";
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 ---
 
 <!doctype html>
@@ -20,10 +23,18 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="google-site-verification" content="rHZRndARIzsDO33KTWRUyeNArlHE8XDReDR3e2vxHwY" />
+    <meta name="robots" content="index, follow" />
 
-    <title>{title}</title>
-    <link rel="icon" type="image/png" href="/icon.png" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteName} />
+
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
