@@ -13,6 +13,16 @@ export interface NewsItem {
 export const news: NewsItem[] = [
 
     {
+    slug: "sinkan2-2026",
+    date: "2026.04.12",
+    badge: "recruit",
+    badgeLabel: "募集",
+    title: "2026年度 野田で新歓を行いました",
+    body: `K706で新歓を行いました!。`,
+    images: ["/news/IMG_1273","/news/IMG_1272","/news/IMG_1276"],
+  },
+  
+    {
     slug: "sinkan1-2026",
     date: "2026.04.02",
     badge: "recruit",
