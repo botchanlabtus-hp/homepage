@@ -19,7 +19,7 @@ export const news: NewsItem[] = [
     badgeLabel: "募集",
     title: "2026年度 野田で新歓を行いました",
     body: `K706で新歓を行いました!。`,
-    images: ["/news/IMG_1273","/news/IMG_1272","/news/IMG_1276"],
+    images: ["/news/IMG_1273.jpeg","/news/IMG_1272.jpeg","/news/IMG_1276.jpeg"],
   },
   
     {
