@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/layout.astro";
 import { news } from "../../data/news";
+import { renderNewsBody } from "../../data/newsBody";
 
 export function getStaticPaths() {
   return news.map((item) => ({
@@ -11,32 +12,7 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 
-// 各行の先頭スペースを除去し、段落・リスト・強調をHTMLに変換
-const lines = item.body.split("\n").map((l) => l.trimStart());
-const dedented = lines.join("\n");
-
-const bodyHtml = dedented
-  .trim()
-  .split(/\n[ \t]*\n/)
-  .map((block) => {
-    const trimmed = block.trim();
-    // 箇条書きブロック（- で始まる行が1つ以上）
-    if (/^- /.test(trimmed)) {
-      const items = trimmed
-        .split("\n")
-        .filter((l) => l.startsWith("- "))
-        .map((l) => `<li>${l.slice(2).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</li>`)
-        .join("");
-      return `<ul>${items}</ul>`;
-    }
-    // 通常段落
-    const inner = trimmed
-      .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\n/g, "<br>");
-    return `<p>${inner}</p>`;
-  })
-  .join("\n");
+const bodyHtml = renderNewsBody(item.body);
 ---
 
 <Layout title={`${item.title} | 坊っちゃんLab.`}>
@@ -45,7 +21,7 @@ const bodyHtml = dedented
     <div class="wrap">
 
       <div class="article-meta">
-        <span class="article-date">{item.date}</span>
+        <span class="article-date">{item.dateLabel ?? item.date}</span>
         <span class={`article-badge badge-${item.badge}`}>{item.badgeLabel}</span>
       </div>
 

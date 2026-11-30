@@ -2,7 +2,10 @@ export type BadgeType = "new" | "activity" | "recruit" | "info";
 
 export interface NewsItem {
   slug: string;
+  /** 並べ替えに使う日付。期間のあるものは開始日を入れる */
   date: string;
+  /** 表示用の日付。期間表記などに使う（未指定なら date をそのまま表示） */
+  dateLabel?: string;
   badge: BadgeType;
   badgeLabel: string;
   title: string;
@@ -10,7 +13,73 @@ export interface NewsItem {
   images?: string[];
 }
 
-export const news: NewsItem[] = [
+const newsItems: NewsItem[] = [
+
+  {
+    slug: "ridaisai-2026",
+    date: "2026.11.20",
+    dateLabel: "2026.11.20〜21",
+    badge: "activity",
+    badgeLabel: "活動",
+    title: "理大祭に出展しました（珍味展）",
+    body: `理大祭に「珍味展」として出展しました。`,
+  },
+
+  {
+    slug: "gold-medal-2026",
+    date: "2026.11.17",
+    badge: "new",
+    badgeLabel: "受賞",
+    title: "iGEM 2026 でゴールドメダルを獲得しました",
+    body: `iGEM 2026 においてゴールドメダルを獲得しました。`,
+  },
+
+  {
+    slug: "igem2026-paris",
+    date: "2026.11.11",
+    dateLabel: "2026.11.11〜21",
+    badge: "activity",
+    badgeLabel: "活動",
+    title: "iGEM 2026 本大会（パリ）に参加しました",
+    body: `フランス・パリで開催された iGEM 2026 本大会に参加しました。`,
+  },
+
+  {
+    slug: "wiki-2026",
+    date: "2026.10.21",
+    badge: "info",
+    badgeLabel: "お知らせ",
+    title: "2026年度のwikiが完成しました",
+    body: `2026年度のプロジェクトwikiが完成しました。`,
+  },
+
+  {
+    slug: "camp-summer-2026",
+    date: "2026.09.03",
+    dateLabel: "2026.09.03〜06",
+    badge: "activity",
+    badgeLabel: "活動",
+    title: "夏合宿を行いました",
+    body: `9月3日から6日にかけて夏合宿を行いました。`,
+  },
+
+  {
+    slug: "monozukuri-expo-shinshu-2026",
+    date: "2026.08.20",
+    badge: "activity",
+    badgeLabel: "活動",
+    title: "モノづくりEXPO in 信州に参加しました",
+    body: `モノづくりEXPO in 信州に参加しました。`,
+  },
+
+  {
+    slug: "asobi-manabi-kagaku-lab-2026",
+    date: "2026.07.19",
+    badge: "activity",
+    badgeLabel: "活動",
+    title: "「あそび まなび かがくラボ」に出展しました",
+    body: `「あそび まなび かがくラボ」に出展しました。`,
+  },
 
     {
     slug: "sinkan2-2026",
@@ -87,3 +156,8 @@ export const news: NewsItem[] = [
   
   
 ];
+
+// 新しいものが先頭に来るよう、日付の降順に並べ替えて公開する
+export const news: NewsItem[] = [...newsItems].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);

@@ -15,7 +15,7 @@ import { news } from "../data/news";
         {news.map((item) => (
           <li>
             <a href={`/news/${item.slug}`} class="news-item" target="_blank" rel="noopener noreferrer">
-              <span class="news-date">{item.date}</span>
+              <span class="news-date">{item.dateLabel ?? item.date}</span>
               <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
               <span class="news-title">{item.title}</span>
               <span class="news-arrow">→</span>
@@ -73,7 +73,7 @@ import { news } from "../data/news";
 
   .news-item {
     display: grid;
-    grid-template-columns: 6.5rem 3.5rem 1fr auto;
+    grid-template-columns: 7.5rem 3.5rem 1fr auto;
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.25rem 1.25rem 1.5rem;
@@ -131,7 +131,7 @@ import { news } from "../data/news";
 
   @media (max-width: 768px) {
     .news-item {
-      grid-template-columns: 5rem 3rem 1fr;
+      grid-template-columns: 6.25rem 3rem 1fr;
       gap: 0.5rem;
       padding: 1rem 0.75rem;
     }
