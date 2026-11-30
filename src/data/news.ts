@@ -32,6 +32,7 @@ const newsItems: NewsItem[] = [
     badgeLabel: "受賞",
     title: "iGEM 2026 でゴールドメダルを獲得しました",
     body: `iGEM 2026 においてゴールドメダルを獲得しました。`,
+    images: ["/news/goldmedal202601.jpg", "/news/goldmedal202602.jpg"],
   },
 
   {

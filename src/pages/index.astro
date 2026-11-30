@@ -175,6 +175,27 @@ const newsHtml = news.map((item) => {
     const content = document.getElementById("news-modal-content");
     const closeBtn = document.getElementById("news-modal-close");
     let lastFocused = null;
+    let scrollY = 0;
+
+    // 背景のスクロールを止める。body を overflow:hidden にすると
+    // 表示位置がページ先頭に戻ってしまうため、現在位置で固定する
+    const lockScroll = () => {
+      scrollY = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    };
+
+    const unlockScroll = () => {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      window.scrollTo(0, scrollY);
+    };
 
     // 「すべて表示」で6件目以降を開閉する
     if (toggle) {
@@ -197,9 +218,9 @@ const newsHtml = news.map((item) => {
       if (!btn) return;
       lastFocused = btn;
       content.innerHTML = newsHtml[Number(btn.dataset.newsIndex)];
+      lockScroll();
       modal.showModal();
       inner.scrollTop = 0;
-      document.body.style.overflow = "hidden";
     });
 
     closeBtn.addEventListener("click", close);
@@ -212,8 +233,8 @@ const newsHtml = news.map((item) => {
     // Escキーで閉じた場合も含めて後片付けする
     modal.addEventListener("close", () => {
       content.innerHTML = "";
-      document.body.style.overflow = "";
-      if (lastFocused) lastFocused.focus();
+      unlockScroll();
+      if (lastFocused) lastFocused.focus({ preventScroll: true });
     });
   </script>
 
@@ -653,10 +674,59 @@ const newsHtml = news.map((item) => {
       gap: 0.5rem;
     }
 
-    .news-modal-inner { padding: 2.25rem 1.25rem 1.5rem; }
+    .news-modal {
+      width: calc(100% - 1.5rem);
+      max-height: 88vh;
+      max-height: 88dvh;
+      border-radius: 12px;
+    }
 
-    .news-modal-content :global(.modal-title) { font-size: 1.0625rem; }
+    .news-modal-inner {
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: 2.25rem 1.25rem 1.5rem;
+    }
+
+    .news-modal-content :global(.modal-title) {
+      font-size: 1.0625rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.875rem;
+    }
+
+    .news-modal-content :global(.modal-body p),
+    .news-modal-content :global(.modal-body li) { font-size: 0.813rem; }
 
     .news-modal-content :global(.modal-images.count-3) { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* スマホ：日付・バッジとタイトルを2段に分けて読みやすくする */
+  @media (max-width: 560px) {
+    .news-item {
+      grid-template-columns: auto 3.25rem;
+      column-gap: 0.625rem;
+      row-gap: 0.375rem;
+      padding: 0.75rem 0;
+    }
+
+    .news-date { justify-self: start; }
+
+    .news-title {
+      grid-column: 1 / -1;
+      font-size: 0.813rem;
+    }
+
+    .news-modal-close {
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+
+    /* 横並びだと小さくなりすぎるため1枚ずつ表示する */
+    .news-modal-content :global(.modal-images.count-2),
+    .news-modal-content :global(.modal-images.count-3),
+    .news-modal-content :global(.modal-images.count-4) {
+      grid-template-columns: 1fr;
+    }
+
+    .news-modal-content :global(.modal-images img) { aspect-ratio: 3 / 2; }
   }
 </style>
