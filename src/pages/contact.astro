@@ -5,7 +5,7 @@ import PageHero from "../components/pagehero.astro";
 
 <Layout title="お問い合わせ" description="坊っちゃんLab.へのご質問・ご依頼・協賛に関するお問い合わせはこちらからどうぞ。">
 
-  <PageHero kicker="CONTACT" title="お問い合わせ" description="ご質問やご依頼がございましたら、お気軽にお問い合わせください。" />
+  <PageHero title="お問い合わせ" description="ご質問やご依頼がございましたら、お気軽にお問い合わせください。" />
 
   <section class="contact-section">
     <div class="wrap">
@@ -56,15 +56,17 @@ import PageHero from "../components/pagehero.astro";
   .btn {
     display: inline-block;
     padding: 0.875rem 2rem;
-    background-color: #333;
+    background: var(--wine);
     color: #fff;
+    border: 1px solid var(--wine);
     text-decoration: none;
-    border-radius: 4px;
-    font-size: 1rem;
+    font-size: 0.938rem;
+    transition: background 0.15s, color 0.15s;
   }
 
   .btn:hover {
-    background-color: #555;
+    background: var(--white);
+    color: var(--wine);
   }
 
   @media (max-width: 600px) {

@@ -1,0 +1,314 @@
+---
+import Layout from "../../layouts/layout.astro";
+import PageHero from "../../components/pagehero.astro";
+import { memberYears, type Member, type MemberYear } from "../../data/members";
+
+// 先頭（最新年度）は /members、それ以外は /members/<年度> に出力
+export function getStaticPaths() {
+  return memberYears.map((y, i) => ({
+    params: { year: i === 0 ? undefined : String(y.year) },
+    props: { current: y },
+  }));
+}
+
+const { current } = Astro.props as { current: MemberYear };
+const { leaders, members, teamName } = current;
+
+const yearHref = (y: MemberYear) =>
+  y.year === memberYears[0].year ? "/members" : `/members/${y.year}`;
+
+// 写真がないときのアイコン用：ローマ字のイニシャル（なければ姓の1文字目）
+const initials = (p: Member) =>
+  p.nameEn
+    ? p.nameEn.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()
+    : p.name.charAt(0);
+
+const sections = [
+  { id: "leaders", title: "リーダー", people: leaders, lead: true },
+  { id: "members", title: "メンバー", people: members, lead: false },
+];
+
+const total = leaders.length + members.length;
+---
+
+<Layout title={`メンバー（iGEM ${current.year}）`} description={`坊っちゃんLab. の iGEM ${current.year} チーム「${teamName}」のメンバー${total}名をご紹介します。`}>
+
+  <PageHero title="メンバー" description={`iGEM ${current.year} に出場したチーム「${teamName}」のメンバー${total}名をご紹介します。`} />
+
+  <nav class="year-tabs" aria-label="年度の切り替え">
+    <div class="wrap year-tabs-inner">
+      {memberYears.map((y) => (
+        <a
+          href={yearHref(y)}
+          class:list={["year-tab", { active: y.year === current.year }]}
+          aria-current={y.year === current.year ? "page" : undefined}
+        >
+          iGEM {y.year}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  {sections.map((s, i) => (
+    <section class:list={["mem-section", { "mem-section--alt": i % 2 === 1 }]} id={s.id}>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">{s.title}</h2>
+        </div>
+
+        <div class:list={["card-grid", { "card-grid--lead": s.lead }]}>
+          {s.people.map((p) => (
+            <article class="m-card">
+              <div class="m-photo" style={`--aspect:${current.photoAspect}`}>
+                {p.photo
+                  ? <img src={p.photo} alt={`${p.name} の写真`} loading="lazy" decoding="async" style={`--pos:${p.photoPos ?? "50% 50%"};--scale:${p.photoScale ?? 1}`} />
+                  : <span class="m-initials" aria-hidden="true">{initials(p)}</span>}
+                {p.grade && <span class="m-grade">{p.grade}年</span>}
+              </div>
+              <div class="m-body">
+                <h3 class="m-name">{p.name}</h3>
+                {p.nameEn && <div class="m-name-en">{p.nameEn}</div>}
+                <div class="m-dept">
+                  {p.faculty}<br />{p.department}
+                  {p.note && <span class="m-note">（{p.note}）</span>}
+                </div>
+                {p.roles.length > 0 && (
+                  <ul class="m-roles">
+                    {p.roles.map((r) => (
+                      <li class:list={["m-role", { "m-role--lead": /leader/i.test(r) }]}>{r}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 960px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .mem-section {
+    padding: 3.5rem 0;
+  }
+
+  /* 年度タブ */
+  .year-tabs {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .year-tabs-inner {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .year-tab {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0.875rem 1.25rem;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    letter-spacing: 0.06em;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .year-tab:hover {
+    color: var(--wine);
+    background: var(--wine-pale);
+  }
+
+  .year-tab.active {
+    color: var(--wine);
+    font-weight: 700;
+    border-bottom-color: var(--wine);
+  }
+
+  .mem-section--alt {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* 見出し */
+  .sec-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* メンバーカード */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .card-grid--lead {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .m-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s;
+  }
+
+  .mem-section--alt .m-card {
+    background: var(--bg);
+  }
+
+  .m-card:hover {
+    border-color: var(--wine-mid);
+  }
+
+  .m-photo {
+    position: relative;
+    aspect-ratio: var(--aspect, 4 / 5);
+    background: var(--wine-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .m-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
+    transform: scale(var(--scale, 1));
+    transform-origin: var(--pos, 50% 50%);
+    transition: transform 0.35s;
+  }
+
+  .m-initials {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--wine);
+    opacity: 0.55;
+    letter-spacing: 0.04em;
+  }
+
+  .m-grade {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 0.688rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--wine);
+    padding: 2px 0.5rem;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .m-body {
+    padding: 0.875rem 1rem 1rem;
+    flex: 1;
+  }
+
+  .m-name {
+    font-size: 1.063rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+
+  .m-name-en {
+    font-size: 0.688rem;
+    font-weight: 600;
+    color: var(--wine-mid);
+    letter-spacing: 0.06em;
+    margin-top: 0.125rem;
+  }
+
+  .m-note {
+    display: block;
+    font-size: 0.688rem;
+  }
+
+  .m-dept {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .m-roles {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  .m-role {
+    font-size: 0.656rem;
+    font-weight: 700;
+    color: var(--wine);
+    background: var(--wine-pale);
+    padding: 2px 0.5rem;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  .m-role--lead {
+    color: #fff;
+    background: var(--wine);
+  }
+
+  @media (max-width: 900px) {
+    .card-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mem-section {
+      padding: 2.25rem 0;
+    }
+
+    .card-grid,
+    .card-grid--lead {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .m-body {
+      padding: 0.75rem;
+    }
+
+    .m-name {
+      font-size: 0.938rem;
+    }
+
+    .sec-title {
+      font-size: 1.188rem;
+    }
+  }
+</style>

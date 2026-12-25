@@ -1,17 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@600;700&display=swap');
- 
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap');
+
 :root {
   --wine:      #8B2635;
   --wine-pale: #F6EAEC;
   --wine-mid:  #B04055;
+  --wine-deep: #3A1219;
   --bg:        #FAFAF9;
   --white:     #FFFFFF;
   --text:      #1C1C1C;
-  --muted:     #797979;
+  --muted:     #6B6B6B;
   --border:    #E4E0DB;
+
+  /* 見出しは明朝、本文はゴシック */
+  --font-sans:  'Noto Sans JP', sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
 }
- 
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { margin: 0; padding: 0; width: 100%; }
-body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  /* 中身が少ないページでもフッターを画面下に置く */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
 a { text-decoration: none; color: inherit; }

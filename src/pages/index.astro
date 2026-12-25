@@ -41,114 +41,100 @@ const newsHtml = news.map((item) => {
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
-      <div class="hero-welcome">坊っちゃんLab.へようこそ！</div>
-      <div class="hero-title">
-        私たちは合成生物学の世界大会<br />
-        <span class="igem">iGEM</span> へ出場します！
-      </div>
-      <div class="hero-sub">
-        iGEM — International Genetically Engineered Machine Competition
-      </div>
-      <a href="/activity" class="hero-btn">活動内容を見る →</a>
+      <p class="hero-welcome">坊っちゃんLab.へようこそ</p>
+      <h1 class="hero-title">
+        合成生物学の世界大会 iGEM に<br />
+        挑戦する、東京理科大学のチームです。
+      </h1>
+      <a href="/activity" class="hero-btn">活動内容を見る</a>
     </div>
   </section>
- 
-  <!-- STATS -->
-  <div class="intro">
-    <div class="intro-item">
-      <div class="intro-num">2026</div>
-      <div class="intro-label">iGEM出場決定！</div>
+
+  <!-- INTRO -->
+  <section class="home-sec">
+    <div class="wrap home-row">
+      <h2 class="home-h2">坊っちゃんLab.<br />について</h2>
+      <div class="intro-body">
+        <p>
+          坊っちゃんLab.は、合成生物学の国際大会 iGEM に挑戦する、東京理科大学公認の学生団体です。2016年に発足し、現在は生命生物科学科や薬学科、応用物理学科など、学科の垣根を越えて集まった17名のメンバーで研究を続けています。iGEM 2026 ではゴールドメダルを獲得しました。
+        </p>
+      </div>
     </div>
-    <div class="intro-divider"></div>
-    <div class="intro-item">
-      <div class="intro-num">17</div>
-      <div class="intro-label">チームメンバー</div>
-    </div>
-    <div class="intro-divider"></div>
-    <div class="intro-item">
-      <div class="intro-num">TUS</div>
-      <div class="intro-label">東京理科大学</div>
-    </div>
-  </div>
- 
+  </section>
+
   <!-- PAGE LINKS -->
-  <div class="pages">
-    <div class="wrap">
-      <div class="pages-title">Pages</div>
-      <div class="pages-grid">
-        <a href="/about" class="page-card">
-          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/>
-          </svg>
-          <div class="page-card-title">About us</div>
-          <p class="page-card-desc">坊っちゃんLab.の概要、IGEMについて詳しくご紹介します。</p>
-          <div class="page-card-link">詳しく見る →</div>
-        </a>
-        <a href="/activity" class="page-card">
-          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3v7.5L5.5 17A2 2 0 0 0 7.35 20h9.3a2 2 0 0 0 1.85-3L15 10.5V3"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="8" y1="12" x2="16" y2="12"/>
-          </svg>
-          <div class="page-card-title">活動内容</div>
-          <p class="page-card-desc">研究・実験など、坊っちゃんLab.の活動を詳しく紹介します。</p>
-          <div class="page-card-link">詳しく見る →</div>
-        </a>
-        <a href="/finance" class="page-card">
-          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="12" cy="15" r="2"/>
-          </svg>
-          <div class="page-card-title">協賛・寄付</div>
-          <p class="page-card-desc">iGEM出場に向けた協賛・寄付のご案内。過去のクラウドファンディングも掲載しています。</p>
-          <div class="page-card-link">詳しく見る →</div>
-        </a>
-        <a href="/contact" class="page-card">
-          <svg class="page-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="2"/><polyline points="2,5 12,13 22,5"/>
-          </svg>
-          <div class="page-card-title">お問い合わせ</div>
-          <p class="page-card-desc">ご質問・参加希望・取材依頼はお気軽にどうぞ。</p>
-          <div class="page-card-link">フォームへ →</div>
-        </a>
-      </div>
+  <section class="home-sec home-sec--alt">
+    <div class="wrap home-row">
+      <h2 class="home-h2">ご案内</h2>
+      <ul class="guide-list">
+        <li>
+          <a href="/about" class="guide-item">
+            <span class="guide-title">About us</span>
+            <span class="guide-desc">坊っちゃんLab.の概要と、iGEM・合成生物学について紹介しています。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/activity" class="guide-item">
+            <span class="guide-title">活動内容</span>
+            <span class="guide-desc">iGEMでの研究・実験と、地域での科学教育活動について。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/finance" class="guide-item">
+            <span class="guide-title">協賛・寄付</span>
+            <span class="guide-desc">私たちの活動を支える協賛・寄付のご案内。過去のクラウドファンディングも掲載しています。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/contact" class="guide-item">
+            <span class="guide-title">お問い合わせ</span>
+            <span class="guide-desc">ご質問・参加希望・取材のご依頼はこちらから。</span>
+          </a>
+        </li>
+      </ul>
     </div>
-  </div>
- 
+  </section>
+
   <!-- NEWS -->
-  <div class="news-section">
-    <div class="wrap">
+  <section class="home-sec">
+    <div class="wrap home-row">
       <div class="news-head">
-        <div class="news-h2">お知らせ</div>
+        <h2 class="home-h2">お知らせ</h2>
+        <a href="/news" class="news-more">一覧を見る</a>
       </div>
-      <div class="news-list" id="news-list">
-        {news.map((item, i) => (
-          <button
-            type="button"
-            class:list={["news-item", { "is-extra": i >= INITIAL_COUNT }]}
-            data-news-index={i}
-            aria-haspopup="dialog"
-          >
-            <span class="news-date">{item.dateLabel ?? item.date}</span>
-            <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
-            <span class="news-title">{item.title}</span>
-          </button>
-        ))}
-      </div>
-      {news.length > INITIAL_COUNT && (
-        <div class="news-actions">
-          <button
-            type="button"
-            class="news-toggle"
-            id="news-toggle"
-            aria-expanded="false"
-            aria-controls="news-list"
-            data-label-more={`すべて表示（${news.length}件）`}
-            data-label-less="閉じる"
-          >
-            すべて表示（{news.length}件）
-          </button>
+      <div class="news-main">
+        <div class="news-list" id="news-list">
+          {news.map((item, i) => (
+            <button
+              type="button"
+              class:list={["news-item", { "is-extra": i >= INITIAL_COUNT }]}
+              data-news-index={i}
+              aria-haspopup="dialog"
+            >
+              <span class="news-date">{item.dateLabel ?? item.date}</span>
+              <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
+              <span class="news-title">{item.title}</span>
+            </button>
+          ))}
         </div>
+        {news.length > INITIAL_COUNT && (
+          <div class="news-actions">
+            <button
+              type="button"
+              class="news-toggle"
+              id="news-toggle"
+              aria-expanded="false"
+              aria-controls="news-list"
+              data-label-more={`すべて表示（${news.length}件）`}
+              data-label-less="閉じる"
+            >
+              すべて表示（{news.length}件）
+            </button>
+          </div>
       )}
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- NEWS POPUP -->
   <dialog class="news-modal" id="news-modal" aria-label="お知らせ">
@@ -251,189 +237,148 @@ const newsHtml = news.map((item) => {
   /* HERO */
   .hero {
     position: relative;
-    min-height: 30rem;
+    min-height: 34rem;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-end;
     overflow: hidden;
   }
- 
+
   .hero-bg {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.25) 100%),
+      linear-gradient(to top, rgba(20, 6, 9, 0.78) 0%, rgba(20, 6, 9, 0.35) 45%, rgba(20, 6, 9, 0) 75%),
       url('../assets/hero.jpg') center center / cover no-repeat;
   }
- 
+
   .hero-content {
     position: relative;
     z-index: 2;
-    text-align: center;
-    padding: 2.25rem 3rem;
-    background: rgba(10, 4, 6, 0.42);
-    backdrop-filter: blur(2px);
-    border-radius: 4px;
-    max-width: 42rem;
+    max-width: 960px;
     width: 90%;
+    margin: 0 auto;
+    padding: 0 0 3.5rem;
+    color: #fff;
   }
- 
+
   .hero-welcome {
     font-size: 0.875rem;
-    font-weight: 400;
-    color: #fff;
-    letter-spacing: 0.12em;
-    margin-bottom: 0.875rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-  }
- 
-  .hero-welcome::before,
-  .hero-welcome::after {
-    content: '';
-    display: block;
-    width: 1.75rem;
-    height: 1px;
-    background: #fff;
-  }
- 
-  .hero-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.4;
-    margin-bottom: 0.625rem;
-  }
- 
-  .hero-title .igem { color: #ff7186; }
- 
-  .hero-sub {
-    font-size: 0.813rem;
-    font-weight: 300;
-    color: #fff;
     letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
     margin-bottom: 1.75rem;
   }
- 
+
   .hero-btn {
     display: inline-block;
-    background: var(--white);
-    color: var(--wine);
-    font-size: 0.813rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 0.688rem 2rem;
-    border-radius: 3px;
-    text-decoration: none;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.625rem 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: background 0.15s, color 0.15s;
   }
- 
-  /* STATS */
-  .intro {
+
+  .hero-btn:hover {
+    background: #fff;
+    color: var(--wine);
+  }
+
+  /* 共通セクション：左に見出し、右に本文 */
+  .home-sec {
+    padding: 4rem 0;
     background: var(--white);
     border-bottom: 1px solid var(--border);
-    padding: 2.5rem 0;
+  }
+
+  .home-sec--alt { background: var(--bg); }
+
+  .home-row {
     display: grid;
-    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    grid-template-columns: 12rem 1fr;
+    gap: 2.5rem;
+    align-items: start;
   }
- 
-  .intro-divider { background: var(--border); }
- 
-  .intro-item {
-    padding: 0.5rem 2rem;
-    text-align: center;
-  }
- 
-  .intro-num {
-    font-family: 'Outfit', sans-serif;
-    font-size: 2.25rem;
-    font-weight: 700;
-    color: var(--wine);
-    line-height: 1;
-    margin-bottom: 0.375rem;
-  }
- 
-  .intro-label {
-    font-size: 1rem;
-    color: #6e6e6e;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-  }
- 
-  /* PAGE LINKS */
-  .pages {
-    padding: 3.25rem 0;
-  }
- 
-  .pages-title {
-    font-size: 0.625rem;
-    font-weight: 700;
-    color: var(--wine);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
- 
-  .pages-title::after {
-    content: '';
-    flex: 0 0 1.75rem;
-    height: 1.5px;
-    background: var(--wine);
-  }
- 
-  .pages-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
-  }
- 
-  .page-card {
-    border: 1px solid var(--border);
-    background: var(--white);
-    border-top: 3px solid var(--wine);
-    padding: 1.5rem 1.25rem;
-    border-radius: 2px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+
+  .home-h2 {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.5;
     color: var(--text);
-    text-decoration: none;
-    transition: box-shadow 0.15s;
   }
- 
-  .page-card:hover {
-    box-shadow: 0 4px 16px rgba(139, 38, 53, 0.1);
+
+  /* INTRO */
+  .intro-body p {
+    font-size: 1rem;
+    line-height: 2.1;
+    color: var(--text);
   }
- 
-  .page-card-icon { width: 2rem; height: 2rem; color: var(--wine); flex-shrink: 0; }
-  .page-card-title { font-size: 0.938rem; font-weight: 700; color: var(--text); }
-  .page-card-desc  { font-size: 0.8rem; color: var(--muted); line-height: 1.8; font-weight: 400; flex: 1; }
-  .page-card-link  { font-size: 0.688rem; color: var(--wine); font-weight: 500; letter-spacing: 0.06em; }
- 
-  /* NEWS */
-  .news-section {
-    background: var(--white);
-    padding: 3.25rem 0;
+
+  /* PAGE LINKS */
+  .guide-list {
+    list-style: none;
     border-top: 1px solid var(--border);
   }
 
-  .news-head {
-    display: flex;
+  .guide-item {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.5rem;
     align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
+    padding: 1.25rem 0;
     border-bottom: 1px solid var(--border);
+    color: var(--text);
+    transition: color 0.15s;
   }
 
-  .news-h2 { font-size: 1.125rem; font-weight: 700; }
+  .guide-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
 
-  .news-list { display: flex; flex-direction: column; }
+  .guide-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .guide-item:hover .guide-title {
+    color: var(--wine);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* NEWS */
+  .news-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .news-more {
+    font-size: 0.813rem;
+    color: var(--wine);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
 
   .news-item {
     display: grid;
@@ -477,7 +422,7 @@ const newsHtml = news.map((item) => {
   /* すべて表示ボタン */
   .news-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     margin-top: 1.25rem;
   }
 
@@ -489,7 +434,6 @@ const newsHtml = news.map((item) => {
     color: var(--wine);
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 999px;
     padding: 0.5rem 1.5rem;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
@@ -586,7 +530,7 @@ const newsHtml = news.map((item) => {
   .news-modal-content :global(.modal-badge.badge-info)     { background: var(--wine-pale);  color: var(--wine); }
 
   .news-modal-content :global(.modal-title) {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.5;
@@ -644,29 +588,33 @@ const newsHtml = news.map((item) => {
   }
 
   @media (max-width: 768px) {
-    .hero { min-height: 22rem; }
+    .hero { min-height: 26rem; }
 
-    .hero-content {
-      padding: 1.75rem 1.5rem;
+    .hero-content { padding-bottom: 2.25rem; }
+
+    .hero-title { font-size: 1.5rem; }
+
+    .home-sec { padding: 2.75rem 0; }
+
+    .home-row {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
 
-    .hero-title { font-size: 1.0rem; }
+    .home-h2 br { display: none; }
 
-    .intro {
-      grid-template-columns: 1fr 1px 1fr;
-      padding: 1.75rem 0;
+    .intro-body p { font-size: 0.938rem; line-height: 2; }
+
+    .guide-item {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 1rem 0;
     }
 
-    .intro-item { padding: 0.5rem 1rem; }
-    .intro-num  { font-size: 1.75rem; }
-    .intro-label { font-size: 0.813rem; }
-
-    /* 3つ目のSTATSを非表示 */
-    .intro-item:last-child,
-    .intro-divider:last-of-type { display: none; }
-
-    .pages-grid {
-      grid-template-columns: 1fr 1fr;
+    .news-head {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
     .news-item {

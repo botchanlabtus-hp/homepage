@@ -1,15 +1,13 @@
 ---
 interface Props {
-  kicker: string;
   title: string;
   description?: string;
 }
-const { kicker, title, description } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <div class="page-hero">
   <div class="wrap">
-    <div class="page-kicker">{kicker}</div>
     <h1>{title}</h1>
     {description && <p>{description}</p>}
     <slot />
@@ -25,32 +23,23 @@ const { kicker, title, description } = Astro.props;
 
   .page-hero {
     background: var(--wine);
-    padding: 3.25rem 0 2.75rem;
-  }
-
-  .page-kicker {
-    font-size: 0.688rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.6);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    margin-bottom: 0.625rem;
+    padding: 3rem 0 2.75rem;
   }
 
   .page-hero h1 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-serif);
     font-size: 2.25rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #fff;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
     margin-bottom: 0.75rem;
-    line-height: 1.2;
   }
 
   .page-hero p {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.75);
-    font-weight: 300;
-    line-height: 1.8;
+    font-size: 0.938rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.9;
   }
 
   @media (max-width: 768px) {

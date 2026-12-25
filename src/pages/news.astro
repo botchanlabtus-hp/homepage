@@ -6,7 +6,7 @@ import { news } from "../data/news";
 
 <Layout title="お知らせ" description="坊っちゃんLab.の最新情報・活動報告・募集情報をお届けします。">
 
-  <PageHero kicker="NEWS" title="お知らせ" description="坊っちゃんLab.の最新情報をお届けします。" />
+  <PageHero title="お知らせ" description="坊っちゃんLab.の最新情報をお届けします。" />
 
   <section class="news-section">
     <div class="wrap">
@@ -18,7 +18,6 @@ import { news } from "../data/news";
               <span class="news-date">{item.dateLabel ?? item.date}</span>
               <span class={`news-badge badge-${item.badge}`}>{item.badgeLabel}</span>
               <span class="news-title">{item.title}</span>
-              <span class="news-arrow">→</span>
             </a>
           </li>
         ))}
@@ -68,27 +67,28 @@ import { news } from "../data/news";
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    border-top: 1px solid var(--border);
   }
 
   .news-item {
     display: grid;
-    grid-template-columns: 7.5rem 3.5rem 1fr auto;
+    grid-template-columns: 7.5rem 3.5rem 1fr;
     align-items: center;
     gap: 1rem;
-    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--wine);
-    border-radius: 3px;
+    padding: 1.125rem 0;
+    border-bottom: 1px solid var(--border);
     text-decoration: none;
     color: var(--text);
-    transition: box-shadow 0.12s, border-left-color 0.12s;
+    transition: color 0.12s;
   }
 
   .news-item:hover {
-    box-shadow: 0 2px 12px rgba(139, 38, 53, 0.1);
-    border-left-color: var(--wine);
+    color: var(--wine);
+  }
+
+  .news-item:hover .news-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .news-date {
@@ -118,24 +118,11 @@ import { news } from "../data/news";
     line-height: 1.5;
   }
 
-  .news-arrow {
-    font-size: 0.75rem;
-    color: var(--wine);
-    opacity: 0;
-    transition: opacity 0.12s;
-  }
-
-  .news-item:hover .news-arrow {
-    opacity: 1;
-  }
-
   @media (max-width: 768px) {
     .news-item {
       grid-template-columns: 6.25rem 3rem 1fr;
       gap: 0.5rem;
-      padding: 1rem 0.75rem;
+      padding: 1rem 0;
     }
-
-    .news-arrow { display: none; }
   }
 </style>
