@@ -10,11 +10,20 @@ interface Props {
 
 const {
   title = "坊っちゃんLab.",
-  description = "東京理科大学 iGEM チーム。合成生物学の世界大会 iGEM 2026 でゴールドメダルを獲得しました。",
+  description = "坊っちゃんLab.は、合成生物学の世界大会 iGEM に挑戦する東京理科大学公認の学生団体です。活動内容やメンバー、お知らせを掲載しています。",
 } = Astro.props;
 
 const siteName = "坊っちゃんLab.";
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+
+// Google 検索に表示されるサイト名（トップページにだけ出力）
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  alternateName: ["坊っちゃんLab", "botchanlab.netlify.app"],
+  url: "https://botchanlab.netlify.app/",
+};
 ---
 
 <!doctype html>
@@ -32,6 +41,9 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
     <meta property="og:site_name" content={siteName} />
 
     <title>{fullTitle}</title>
+    {Astro.url.pathname === "/" && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+    )}
     <link rel="icon" type="image/png" sizes="32x32" href="/icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
